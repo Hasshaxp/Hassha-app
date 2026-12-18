@@ -1,6 +1,6 @@
 // Watches pump.fun's newest launches through Hassha and prints each new coin once, with its creator's record.
 //   cd sdk/typescript && npm install && npm run build && cd ../..
-//   HASSHA_URL=https://<hassha-site> node examples/board_watch.mjs
+//   node examples/board_watch.mjs          (HASSHA_URL=<another site> to point it elsewhere)
 import { Hassha, HasshaError, mc, short } from "../sdk/typescript/dist/index.js";
 
 const hassha = new Hassha();

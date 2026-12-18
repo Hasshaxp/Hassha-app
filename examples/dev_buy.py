@@ -1,6 +1,6 @@
 """What a creator's first buy gets at launch, at five sizes, from pump.fun's curve math and from the site.
 
-    HASSHA_URL=https://<hassha-site> python3 examples/dev_buy.py
+    python3 examples/dev_buy.py          (HASSHA_URL=<another site> to point it elsewhere)
 
 The local math and the site's quote must agree to the last digit; a line says so for each size.
 """

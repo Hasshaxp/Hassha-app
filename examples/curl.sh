@@ -1,9 +1,9 @@
 #!/usr/bin/env sh
 # A tour of the Hassha API with nothing but curl. Every call is a public read.
-#   HASSHA_URL=https://<hassha-site> sh examples/curl.sh
+#   sh examples/curl.sh          (HASSHA_URL=<another site> to point it elsewhere)
 set -eu
-: "${HASSHA_URL:?set HASSHA_URL to the Hassha site, e.g. https://<hassha-site>}"
-H="${HASSHA_URL%/}"
+H="${HASSHA_URL:-https://hassha.fun}"
+H="${H%/}"
 
 echo "What a pump.fun launch pays right now"
 curl -fsS "$H/api/launch?action=terms"; echo

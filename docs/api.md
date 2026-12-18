@@ -4,7 +4,8 @@ Every read the Hassha site runs on is a public `GET` on the site itself. Answers
 figures are whole SOL, token amounts are whole tokens, times are milliseconds since 1970 (candle times are seconds). A
 figure the source could not give is `null`, never `0`.
 
-The SDKs take the site's address from their `baseUrl` option or the `HASSHA_URL` environment variable.
+The site is **https://hassha.fun**. The SDKs talk to it by default; their `baseUrl` option or the `HASSHA_URL`
+environment variable points them elsewhere.
 
 ## Errors
 
@@ -91,8 +92,8 @@ See [launch.md](launch.md).
 
 ## License: `/api/license?action=check`
 
-`{ contract, live, ticker, proMin, plans: { open, pro }, at }`. `contract` is `$HASH`'s address once it is live, else
-`null`. See [pro.md](pro.md).
+`{ contract, live, ticker, x, token, proMin, plans: { open, pro }, at }`. `contract` is `$HASH`'s address,
+`7iabZ5hSTV5VCAVVnwg9iJv7pD4hGjd2kGHiXnFdpump`. See [pro.md](pro.md).
 
 ## MCP: `POST /api/mcp`
 

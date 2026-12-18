@@ -21,8 +21,6 @@ everyone.
 
 ## The contract
 
-`license()` answers `$HASH`'s contract once it is live, and `null` until then. The only contract is the one the site
-and the Hassha account on X show, pinned. Older HASH coins on Solana live at other addresses and were made by other
-people; `tickerCheck("HASH")` lists them.
-
-Until the contract is live, the site runs Pro as a preview for every wallet.
+`$HASH` is `7iabZ5hSTV5VCAVVnwg9iJv7pD4hGjd2kGHiXnFdpump` on pumpfun. It is the only contract: the same address sits at the bottom of
+https://hassha.fun, on its `$HASH` page and pinned on [@Hasshacom](https://x.com/Hasshacom), and `license()` answers it.
+Older HASH coins on Solana live at other addresses and were made by other people; `tickerCheck("HASH")` lists them.

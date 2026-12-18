@@ -15,38 +15,36 @@ speaks MCP can read pump.fun the way the site does. Every tool is read-only: non
 | `dev_buy` | `sol` | what a creator's first buy gets at launch |
 | `ticker_check` | `ticker` | coins already trading under a ticker |
 | `launched_here` | | coins launched through Hassha |
-| `hassha_token` | | `$HASH`, its contract once live, and what Hassha Pro opens |
+| `hassha_token` | | `$HASH`, its contract, and what Hassha Pro opens |
 
 `tools()` in every SDK lists them with their full input schemas, and `call(name, args)` runs one.
 
 ## Connect a client
 
-Replace `https://<hassha-site>` with the Hassha site's address.
-
 **Claude Code**
 
 ```sh
-claude mcp add --transport http hassha https://<hassha-site>/api/mcp
+claude mcp add --transport http hassha https://hassha.fun/api/mcp
 ```
 
 **Cursor** (`.cursor/mcp.json`)
 
 ```json
-{ "mcpServers": { "hassha": { "url": "https://<hassha-site>/api/mcp" } } }
+{ "mcpServers": { "hassha": { "url": "https://hassha.fun/api/mcp" } } }
 ```
 
 **Codex** (`~/.codex/config.toml`)
 
 ```toml
 [mcp_servers.hassha]
-url = "https://<hassha-site>/api/mcp"
+url = "https://hassha.fun/api/mcp"
 ```
 
 ## From code
 
 ```ts
 import { Hassha } from "@hassha/sdk";
-const hassha = new Hassha({ baseUrl: "https://<hassha-site>" });
+const hassha = new Hassha(); // https://hassha.fun
 const tools = await hassha.tools();
 const quote = await hassha.call("dev_buy", { sol: 1 });
 ```
@@ -54,7 +52,7 @@ const quote = await hassha.call("dev_buy", { sol: 1 });
 Or by hand:
 
 ```sh
-curl -s -X POST https://<hassha-site>/api/mcp -H 'content-type: application/json' \
+curl -s -X POST https://hassha.fun/api/mcp -H 'content-type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"dev_buy","arguments":{"sol":1}}}'
 ```
 

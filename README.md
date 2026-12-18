@@ -12,6 +12,8 @@
 **The launchpad and trading terminal for pump.fun, installable as an app.** Launch a coin from your own wallet in one
 transaction, see who made it and who holds it, and trade it from its first block.
 
+**https://hassha.fun** &nbsp;·&nbsp; `$HASH` `7iabZ5hSTV5VCAVVnwg9iJv7pD4hGjd2kGHiXnFdpump` &nbsp;·&nbsp; [@Hasshacom](https://x.com/Hasshacom)
+
 This repository holds Hassha's open SDKs. It has clients in **TypeScript, Python, Go and Rust** for every public read
 the site runs on. It carries pump.fun's bonding curve in exact integers, matched to the site's own quotes. It ships a
 `hassha` CLI in every language, and Hassha's MCP tools for agents. The SDKs only read: nothing here signs, sends or
@@ -52,11 +54,8 @@ Hassha (発射) is Japanese for a launch, the moment of liftoff.
 
 ## Quickstart
 
-Every SDK reads the Hassha site's address from its options or from `HASSHA_URL`.
-
-```sh
-export HASSHA_URL=https://<hassha-site>
-```
+Every SDK talks to **https://hassha.fun**. Pass another address in its options, or set `HASSHA_URL`, to point it
+elsewhere.
 
 ### The CLI
 
@@ -90,7 +89,7 @@ npm install ./Hassha-app/sdk/typescript   # from your own project
 ```ts
 import { Hassha, buyTokens, units, mc } from "@hassha/sdk";
 
-const hassha = new Hassha({ baseUrl: "https://<hassha-site>" });
+const hassha = new Hassha(); // https://hassha.fun
 const { recent } = await hassha.board();
 for (const c of recent.slice(0, 5)) console.log(`$${c.symbol} ${mc(c.mcap)} ${c.curvePct}%`);
 
@@ -107,7 +106,7 @@ pip install "git+https://github.com/Hasshaxp/Hassha-app#subdirectory=sdk/python"
 ```python
 from hassha import Hassha, buy_tokens, units, TOKEN_UNIT
 
-hassha = Hassha(base_url="https://<hassha-site>")
+hassha = Hassha()  # https://hassha.fun
 coin = hassha.coin("<mint>")["coin"]
 print(coin["symbol"], coin["mcap"], coin["audit"]["devMints"])
 print(units(buy_tokens(1_000_000_000), TOKEN_UNIT))  # 34199203.154141
@@ -158,9 +157,10 @@ of wallets first funded by the same wallet. `trades(mint)` is the tape, with eac
 
 ![The curve plate](assets/06-curve.webp)
 
-`$HASH` is the license for Hassha Pro, open to any wallet holding 250,000. Pro gets 200 questions a day to Ask Hassha
+`$HASH` (`7iabZ5hSTV5VCAVVnwg9iJv7pD4hGjd2kGHiXnFdpump`, on pumpfun) is the license for Hassha Pro, open to any wallet holding
+250,000. Pro gets 200 questions a day to Ask Hassha
 and 1,500 MCP calls an hour, and its launches lead the Launched on Hassha shelf. Launching, trading and every coin check
-stay free for everyone. `license()` answers the contract once it is live. See [docs/pro.md](docs/pro.md).
+stay free for everyone. `license()` answers the same contract. See [docs/pro.md](docs/pro.md).
 
 ## Development
 
