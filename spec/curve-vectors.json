@@ -1,0 +1,3331 @@
+{
+ "about": "pump.fun bonding curve vectors. SOL in lamports, tokens in raw units (6 decimals), fees in basis points, every number a string. Each SDK must give exactly these integers.",
+ "rounding": {
+  "fee": "ceil(amount * bps / 10000)",
+  "buyTokens": "input = (lamports - 1) * 10000 / (10000 + protocolBps + creatorBps); tokens = min(input * virtualTokens / (virtualSol + input), realTokens)",
+  "buyCost": "n = min(tokens, realTokens); sol = n * virtualSol / (virtualTokens - n) + 1; cost = sol + fee(sol, protocolBps) + fee(sol, creatorBps)",
+  "sellProceeds": "sol = tokens * virtualSol / (virtualTokens + tokens); proceeds = sol - fee(sol, protocolBps) - fee(sol, creatorBps)",
+  "afterBuy": "n = min(tokens, realTokens); virtualSol += n * virtualSol / (virtualTokens - n) + 1; virtualTokens -= n; realTokens -= n",
+  "marketCap": "virtualSol * supply / virtualTokens (lamports)",
+  "progressBps": "(launch realTokens - realTokens) * 10000 / launch realTokens"
+ },
+ "launch": {
+  "virtualSol": "30000000000",
+  "virtualTokens": "1073000000000000",
+  "realTokens": "793100000000000",
+  "supply": "1000000000000000"
+ },
+ "fee": [
+  {
+   "amount": "100",
+   "bps": "0",
+   "fee": "0"
+  },
+  {
+   "amount": "100",
+   "bps": "1",
+   "fee": "1"
+  },
+  {
+   "amount": "100",
+   "bps": "30",
+   "fee": "1"
+  },
+  {
+   "amount": "100",
+   "bps": "95",
+   "fee": "1"
+  },
+  {
+   "amount": "100",
+   "bps": "125",
+   "fee": "2"
+  },
+  {
+   "amount": "100",
+   "bps": "10000",
+   "fee": "100"
+  },
+  {
+   "amount": "9999",
+   "bps": "0",
+   "fee": "0"
+  },
+  {
+   "amount": "9999",
+   "bps": "1",
+   "fee": "1"
+  },
+  {
+   "amount": "9999",
+   "bps": "30",
+   "fee": "30"
+  },
+  {
+   "amount": "9999",
+   "bps": "95",
+   "fee": "95"
+  },
+  {
+   "amount": "9999",
+   "bps": "125",
+   "fee": "125"
+  },
+  {
+   "amount": "9999",
+   "bps": "10000",
+   "fee": "9999"
+  },
+  {
+   "amount": "10000",
+   "bps": "0",
+   "fee": "0"
+  },
+  {
+   "amount": "10000",
+   "bps": "1",
+   "fee": "1"
+  },
+  {
+   "amount": "10000",
+   "bps": "30",
+   "fee": "30"
+  },
+  {
+   "amount": "10000",
+   "bps": "95",
+   "fee": "95"
+  },
+  {
+   "amount": "10000",
+   "bps": "125",
+   "fee": "125"
+  },
+  {
+   "amount": "10000",
+   "bps": "10000",
+   "fee": "10000"
+  },
+  {
+   "amount": "1000001",
+   "bps": "0",
+   "fee": "0"
+  },
+  {
+   "amount": "1000001",
+   "bps": "1",
+   "fee": "101"
+  },
+  {
+   "amount": "1000001",
+   "bps": "30",
+   "fee": "3001"
+  },
+  {
+   "amount": "1000001",
+   "bps": "95",
+   "fee": "9501"
+  },
+  {
+   "amount": "1000001",
+   "bps": "125",
+   "fee": "12501"
+  },
+  {
+   "amount": "1000001",
+   "bps": "10000",
+   "fee": "1000001"
+  },
+  {
+   "amount": "987654320",
+   "bps": "0",
+   "fee": "0"
+  },
+  {
+   "amount": "987654320",
+   "bps": "1",
+   "fee": "98766"
+  },
+  {
+   "amount": "987654320",
+   "bps": "30",
+   "fee": "2962963"
+  },
+  {
+   "amount": "987654320",
+   "bps": "95",
+   "fee": "9382717"
+  },
+  {
+   "amount": "987654320",
+   "bps": "125",
+   "fee": "12345679"
+  },
+  {
+   "amount": "987654320",
+   "bps": "10000",
+   "fee": "987654320"
+  }
+ ],
+ "states": [
+  {
+   "name": "launch",
+   "curve": {
+    "virtualSol": "30000000000",
+    "virtualTokens": "1073000000000000",
+    "realTokens": "793100000000000",
+    "supply": "1000000000000000"
+   },
+   "marketCap": "27958993476",
+   "progressBps": "0"
+  },
+  {
+   "name": "after 100M tokens",
+   "curve": {
+    "virtualSol": "33083247688",
+    "virtualTokens": "973000000000000",
+    "realTokens": "693100000000000",
+    "supply": "1000000000000000"
+   },
+   "marketCap": "34001282310",
+   "progressBps": "1260"
+  },
+  {
+   "name": "after 400M tokens",
+   "curve": {
+    "virtualSol": "47830609213",
+    "virtualTokens": "673000000000000",
+    "realTokens": "393100000000000",
+    "supply": "1000000000000000"
+   },
+   "marketCap": "71070741772",
+   "progressBps": "5043"
+  },
+  {
+   "name": "after 700M tokens",
+   "curve": {
+    "virtualSol": "86300268097",
+    "virtualTokens": "373000000000000",
+    "realTokens": "93100000000000",
+    "supply": "1000000000000000"
+   },
+   "marketCap": "231368010983",
+   "progressBps": "8826"
+  },
+  {
+   "name": "graduated",
+   "curve": {
+    "virtualSol": "115005359057",
+    "virtualTokens": "279900000000000",
+    "realTokens": "0",
+    "supply": "1000000000000000"
+   },
+   "marketCap": "410880168120",
+   "progressBps": "10000"
+  }
+ ],
+ "afterBuy": [
+  {
+   "tokens": "1",
+   "curve": {
+    "virtualSol": "30000000001",
+    "virtualTokens": "1072999999999999",
+    "realTokens": "793099999999999",
+    "supply": "1000000000000000"
+   }
+  },
+  {
+   "tokens": "1000000",
+   "curve": {
+    "virtualSol": "30000000028",
+    "virtualTokens": "1072999999000000",
+    "realTokens": "793099999000000",
+    "supply": "1000000000000000"
+   }
+  },
+  {
+   "tokens": "1000000000000",
+   "curve": {
+    "virtualSol": "30027985075",
+    "virtualTokens": "1072000000000000",
+    "realTokens": "792100000000000",
+    "supply": "1000000000000000"
+   }
+  },
+  {
+   "tokens": "10000000000000",
+   "curve": {
+    "virtualSol": "30282220132",
+    "virtualTokens": "1063000000000000",
+    "realTokens": "783100000000000",
+    "supply": "1000000000000000"
+   }
+  },
+  {
+   "tokens": "100000000000000",
+   "curve": {
+    "virtualSol": "33083247688",
+    "virtualTokens": "973000000000000",
+    "realTokens": "693100000000000",
+    "supply": "1000000000000000"
+   }
+  },
+  {
+   "tokens": "500000000000000",
+   "curve": {
+    "virtualSol": "56178010472",
+    "virtualTokens": "573000000000000",
+    "realTokens": "293100000000000",
+    "supply": "1000000000000000"
+   }
+  },
+  {
+   "tokens": "793100000000000",
+   "curve": {
+    "virtualSol": "115005359057",
+    "virtualTokens": "279900000000000",
+    "realTokens": "0",
+    "supply": "1000000000000000"
+   }
+  },
+  {
+   "tokens": "900000000000000",
+   "curve": {
+    "virtualSol": "115005359057",
+    "virtualTokens": "279900000000000",
+    "realTokens": "0",
+    "supply": "1000000000000000"
+   }
+  }
+ ],
+ "buyTokens": [
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "1",
+   "tokens": "0"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "2",
+   "tokens": "0"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "1000000",
+   "tokens": "35323892708"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "10000000",
+   "tokens": "353134727201"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "100000000",
+   "tokens": "3520918746848"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "500000000",
+   "tokens": "17376518166910"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "1000000000",
+   "tokens": "34199203154141"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "2500000000",
+   "tokens": "81596958130046"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "5000000000",
+   "tokens": "151660777334045"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "10000000000",
+   "tokens": "265758513893900"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "25000000000",
+   "tokens": "484424379214303"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "50000000000",
+   "tokens": "667496111968053"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "85000000000",
+   "tokens": "790509209095922"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "200000000000",
+   "tokens": "793100000000000"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "1",
+   "tokens": "0"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "2",
+   "tokens": "0"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "1000000",
+   "tokens": "35428860953"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "10000000",
+   "tokens": "354183822731"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "100000000",
+   "tokens": "3531347666463"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "500000000",
+   "tokens": "17427318452653"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "1000000000",
+   "tokens": "34297586646135"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "2500000000",
+   "tokens": "81820954651988"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "5000000000",
+   "tokens": "152047612261189"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "10000000000",
+   "tokens": "266352240248852"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "25000000000",
+   "tokens": "485212987233565"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "50000000000",
+   "tokens": "668244379389890"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "85000000000",
+   "tokens": "791126339067944"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "200000000000",
+   "tokens": "793100000000000"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "1",
+   "tokens": "0"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "2",
+   "tokens": "0"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "1000000",
+   "tokens": "35481577535"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "10000000",
+   "tokens": "354710675152"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "100000000",
+   "tokens": "3536585322990"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "500000000",
+   "tokens": "17452830152967"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "1000000000",
+   "tokens": "34346991001490"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "2500000000",
+   "tokens": "81933414747783"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "5000000000",
+   "tokens": "152241770680398"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "10000000000",
+   "tokens": "266650099370555"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "25000000000",
+   "tokens": "485608254870748"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "50000000000",
+   "tokens": "668619142566316"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "85000000000",
+   "tokens": "791435265529360"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "200000000000",
+   "tokens": "793100000000000"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "1",
+   "tokens": "0"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "2",
+   "tokens": "0"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "1000000",
+   "tokens": "29046654973"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "10000000",
+   "tokens": "290388882573"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "100000000",
+   "tokens": "2896110131062"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "500000000",
+   "tokens": "14310175257864"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "1000000000",
+   "tokens": "28205524266259"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "2500000000",
+   "tokens": "67575473107628"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "5000000000",
+   "tokens": "126374178605123"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "10000000000",
+   "tokens": "223694676835095"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "25000000000",
+   "tokens": "415834795594369"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "50000000000",
+   "tokens": "582657141660594"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "85000000000",
+   "tokens": "693100000000000"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "200000000000",
+   "tokens": "693100000000000"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "1",
+   "tokens": "0"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "2",
+   "tokens": "0"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "1000000",
+   "tokens": "29132970085"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "10000000",
+   "tokens": "291251598775"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "100000000",
+   "tokens": "2904691006880"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "500000000",
+   "tokens": "14352074505579"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "1000000000",
+   "tokens": "28286907716499"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "2500000000",
+   "tokens": "67762306199215"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "5000000000",
+   "tokens": "126700829886460"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "10000000000",
+   "tokens": "224206264356155"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "25000000000",
+   "tokens": "416541529094701"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "50000000000",
+   "tokens": "583350550273189"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "85000000000",
+   "tokens": "693100000000000"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "200000000000",
+   "tokens": "693100000000000"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "1",
+   "tokens": "0"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "2",
+   "tokens": "0"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "1000000",
+   "tokens": "29176318793"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "10000000",
+   "tokens": "291684852153"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "100000000",
+   "tokens": "2909000536828"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "500000000",
+   "tokens": "14373116279877"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "1000000000",
+   "tokens": "28327775839590"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "2500000000",
+   "tokens": "67856110717319"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "5000000000",
+   "tokens": "126864789589458"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "10000000000",
+   "tokens": "224462936623674"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "25000000000",
+   "tokens": "416895797455460"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "50000000000",
+   "tokens": "583697873859793"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "85000000000",
+   "tokens": "693100000000000"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "200000000000",
+   "tokens": "693100000000000"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "1",
+   "tokens": "0"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "2",
+   "tokens": "0"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "1000000",
+   "tokens": "13896472469"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "10000000",
+   "tokens": "138939073487"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "100000000",
+   "tokens": "1386814152212"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "500000000",
+   "tokens": "6877383430788"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "1000000000",
+   "tokens": "13615628849860"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "2500000000",
+   "tokens": "33036517254918"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "5000000000",
+   "tokens": "62981377232683"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "10000000000",
+   "tokens": "115183530985756"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "25000000000",
+   "tokens": "229134489628546"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "50000000000",
+   "tokens": "341872555136605"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "85000000000",
+   "tokens": "393100000000000"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "200000000000",
+   "tokens": "393100000000000"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "1",
+   "tokens": "0"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "2",
+   "tokens": "0"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "1000000",
+   "tokens": "13937767642"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "10000000",
+   "tokens": "139351885618"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "100000000",
+   "tokens": "1390926925168"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "500000000",
+   "tokens": "6897611952256"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "1000000000",
+   "tokens": "13655270343222"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "2500000000",
+   "tokens": "33129861157091"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "5000000000",
+   "tokens": "63150980558576"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "10000000000",
+   "tokens": "115467101292802"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "25000000000",
+   "tokens": "229583134328745"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "50000000000",
+   "tokens": "342371674205251"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "85000000000",
+   "tokens": "393100000000000"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "200000000000",
+   "tokens": "393100000000000"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "1",
+   "tokens": "0"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "2",
+   "tokens": "0"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "1000000",
+   "tokens": "13958506681"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "10000000",
+   "tokens": "139559198664"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "100000000",
+   "tokens": "1392992470814"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "500000000",
+   "tokens": "6907770905805"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "1000000000",
+   "tokens": "13675177790672"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "2500000000",
+   "tokens": "33176731202776"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "5000000000",
+   "tokens": "63236125227512"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "10000000000",
+   "tokens": "115609410686054"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "25000000000",
+   "tokens": "229808116155656"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "50000000000",
+   "tokens": "342621780660094"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "85000000000",
+   "tokens": "393100000000000"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "200000000000",
+   "tokens": "393100000000000"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "1",
+   "tokens": "0"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "2",
+   "tokens": "0"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "1000000",
+   "tokens": "4268704618"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "10000000",
+   "tokens": "42682701800"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "100000000",
+   "tokens": "426387938136"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "500000000",
+   "tokens": "2122235732323"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "1000000000",
+   "tokens": "4220458583033"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "2500000000",
+   "tokens": "10375057320777"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "5000000000",
+   "tokens": "20188566300771"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "10000000000",
+   "tokens": "38303937992925"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "25000000000",
+   "tokens": "82978120643278"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "50000000000",
+   "tokens": "93100000000000"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "85000000000",
+   "tokens": "93100000000000"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "200000000000",
+   "tokens": "93100000000000"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "1",
+   "tokens": "0"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "2",
+   "tokens": "0"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "1000000",
+   "tokens": "4281389745"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "10000000",
+   "tokens": "42809531231"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "100000000",
+   "tokens": "427653611602"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "500000000",
+   "tokens": "2128506536229"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "1000000000",
+   "tokens": "4232858473683"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "2500000000",
+   "tokens": "10405029503033"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "5000000000",
+   "tokens": "20245305655715"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "10000000000",
+   "tokens": "38406047836598"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "25000000000",
+   "tokens": "83169728555896"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "50000000000",
+   "tokens": "93100000000000"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "85000000000",
+   "tokens": "93100000000000"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "200000000000",
+   "tokens": "93100000000000"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "1",
+   "tokens": "0"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "2",
+   "tokens": "0"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "1000000",
+   "tokens": "4287760402"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "10000000",
+   "tokens": "42873224626"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "100000000",
+   "tokens": "428289269601"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "500000000",
+   "tokens": "2131655856549"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "1000000000",
+   "tokens": "4239085786933"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "2500000000",
+   "tokens": "10420080630273"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "5000000000",
+   "tokens": "20273795099327"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "10000000000",
+   "tokens": "38457307183779"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "25000000000",
+   "tokens": "83265864731452"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "50000000000",
+   "tokens": "93100000000000"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "85000000000",
+   "tokens": "93100000000000"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "200000000000",
+   "tokens": "93100000000000"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "1",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "2",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "1000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "10000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "100000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "500000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "1000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "2500000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "5000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "10000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "25000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "50000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "85000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "lamports": "200000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "1",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "2",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "1000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "10000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "100000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "500000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "1000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "2500000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "5000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "10000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "25000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "50000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "85000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "lamports": "200000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "1",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "2",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "1000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "10000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "100000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "500000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "1000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "2500000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "5000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "10000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "25000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "50000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "85000000000",
+   "tokens": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "lamports": "200000000000",
+   "tokens": "0"
+  }
+ ],
+ "buyCost": [
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1",
+   "lamports": "3"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1000000",
+   "lamports": "30"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1000000000000",
+   "lamports": "28334890"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "10000000000000",
+   "lamports": "285747885"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "100000000000000",
+   "lamports": "3121788286"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "500000000000000",
+   "lamports": "26505235604"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "793100000000000",
+   "lamports": "86067926047"
+  },
+  {
+   "state": "launch",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "900000000000000",
+   "lamports": "86067926047"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1",
+   "lamports": "2"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1000000",
+   "lamports": "29"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1000000000000",
+   "lamports": "28250934"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "10000000000000",
+   "lamports": "284901224"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "100000000000000",
+   "lamports": "3112538542"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "500000000000000",
+   "lamports": "26426701572"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "793100000000000",
+   "lamports": "85812909969"
+  },
+  {
+   "state": "launch",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "900000000000000",
+   "lamports": "85812909969"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1",
+   "lamports": "3"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1000000",
+   "lamports": "30"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1000000000000",
+   "lamports": "28208957"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "10000000000000",
+   "lamports": "284477894"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "100000000000000",
+   "lamports": "3107913670"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "500000000000000",
+   "lamports": "26387434557"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "793100000000000",
+   "lamports": "85685401930"
+  },
+  {
+   "state": "launch",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "900000000000000",
+   "lamports": "85685401930"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1",
+   "lamports": "3"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1000000",
+   "lamports": "37"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1000000000000",
+   "lamports": "34461718"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "10000000000000",
+   "lamports": "347837886"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "100000000000000",
+   "lamports": "3836974605"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "500000000000000",
+   "lamports": "35408867109"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "793100000000000",
+   "lamports": "82946137765"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "900000000000000",
+   "lamports": "82946137765"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1",
+   "lamports": "2"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1000000",
+   "lamports": "36"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1000000000000",
+   "lamports": "34359609"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "10000000000000",
+   "lamports": "346807255"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "100000000000000",
+   "lamports": "3825605791"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "500000000000000",
+   "lamports": "35303951947"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "793100000000000",
+   "lamports": "82700371430"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "900000000000000",
+   "lamports": "82700371430"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1",
+   "lamports": "3"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1000000",
+   "lamports": "37"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1000000000000",
+   "lamports": "34308555"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "10000000000000",
+   "lamports": "346291939"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "100000000000000",
+   "lamports": "3819921385"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "500000000000000",
+   "lamports": "35251494367"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "793100000000000",
+   "lamports": "82577488263"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "900000000000000",
+   "lamports": "82577488263"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1",
+   "lamports": "3"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1000000",
+   "lamports": "74"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1000000000000",
+   "lamports": "72066209"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "10000000000000",
+   "lamports": "730444825"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "100000000000000",
+   "lamports": "8451743775"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "500000000000000",
+   "lamports": "68014434220"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "793100000000000",
+   "lamports": "68014434220"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "900000000000000",
+   "lamports": "68014434220"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1",
+   "lamports": "2"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1000000",
+   "lamports": "73"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1000000000000",
+   "lamports": "71852679"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "10000000000000",
+   "lamports": "728280544"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "100000000000000",
+   "lamports": "8426701571"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "500000000000000",
+   "lamports": "67812909970"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "793100000000000",
+   "lamports": "67812909970"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "900000000000000",
+   "lamports": "67812909970"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1",
+   "lamports": "3"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1000000",
+   "lamports": "74"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1000000000000",
+   "lamports": "71745915"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "10000000000000",
+   "lamports": "727198404"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "100000000000000",
+   "lamports": "8414180470"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "500000000000000",
+   "lamports": "67712147845"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "793100000000000",
+   "lamports": "67712147845"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "900000000000000",
+   "lamports": "67712147845"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1",
+   "lamports": "3"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1000000",
+   "lamports": "236"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1000000000000",
+   "lamports": "234889844"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "10000000000000",
+   "lamports": "2407135578"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "100000000000000",
+   "lamports": "29063904599"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "500000000000000",
+   "lamports": "29063904599"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "793100000000000",
+   "lamports": "29063904599"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "900000000000000",
+   "lamports": "29063904599"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1",
+   "lamports": "2"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1000000",
+   "lamports": "235"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1000000000000",
+   "lamports": "234193874"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "10000000000000",
+   "lamports": "2400003324"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "100000000000000",
+   "lamports": "28977789326"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "500000000000000",
+   "lamports": "28977789326"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "793100000000000",
+   "lamports": "28977789326"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "900000000000000",
+   "lamports": "28977789326"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1",
+   "lamports": "3"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1000000",
+   "lamports": "235"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1000000000000",
+   "lamports": "233845889"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "10000000000000",
+   "lamports": "2396437197"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "100000000000000",
+   "lamports": "28934731690"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "500000000000000",
+   "lamports": "28934731690"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "793100000000000",
+   "lamports": "28934731690"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "900000000000000",
+   "lamports": "28934731690"
+  }
+ ],
+ "sellProceeds": [
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1",
+   "lamports": "0"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1000000",
+   "lamports": "32"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1000000000000",
+   "lamports": "33541792"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "10000000000000",
+   "lamports": "332346969"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "100000000000000",
+   "lamports": "3044707089"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "500000000000000",
+   "lamports": "11089513607"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1",
+   "lamports": "0"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1000000",
+   "lamports": "33"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1000000000000",
+   "lamports": "33643692"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "10000000000000",
+   "lamports": "333356631"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "100000000000000",
+   "lamports": "3053956833"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "500000000000000",
+   "lamports": "11123203269"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1",
+   "lamports": "0"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1000000",
+   "lamports": "32"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1000000000000",
+   "lamports": "33694641"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "10000000000000",
+   "lamports": "333861461"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "100000000000000",
+   "lamports": "3058581705"
+  },
+  {
+   "state": "after 100M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "500000000000000",
+   "lamports": "11140048100"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1",
+   "lamports": "0"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1000000",
+   "lamports": "69"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1000000000000",
+   "lamports": "70078228"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "10000000000000",
+   "lamports": "691547972"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "100000000000000",
+   "lamports": "6110313919"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "500000000000000",
+   "lamports": "20133302044"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1",
+   "lamports": "0"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1000000",
+   "lamports": "70"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1000000000000",
+   "lamports": "70291124"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "10000000000000",
+   "lamports": "693648878"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "100000000000000",
+   "lamports": "6128876898"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "500000000000000",
+   "lamports": "20194466506"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1",
+   "lamports": "0"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1000000",
+   "lamports": "69"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1000000000000",
+   "lamports": "70397572"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "10000000000000",
+   "lamports": "694699330"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "100000000000000",
+   "lamports": "6138158387"
+  },
+  {
+   "state": "after 400M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "500000000000000",
+   "lamports": "20225048737"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1",
+   "lamports": "0"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1000000",
+   "lamports": "227"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1000000000000",
+   "lamports": "227865010"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "10000000000000",
+   "lamports": "2225104822"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "100000000000000",
+   "lamports": "18017233560"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "500000000000000",
+   "lamports": "48809573164"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1",
+   "lamports": "0"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1000000",
+   "lamports": "228"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1000000000000",
+   "lamports": "228557259"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "10000000000000",
+   "lamports": "2231864635"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "100000000000000",
+   "lamports": "18071969460"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "500000000000000",
+   "lamports": "48957855412"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1",
+   "lamports": "0"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1000000",
+   "lamports": "228"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1000000000000",
+   "lamports": "228903383"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "10000000000000",
+   "lamports": "2235244540"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "100000000000000",
+   "lamports": "18099337410"
+  },
+  {
+   "state": "after 700M tokens",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "500000000000000",
+   "lamports": "49031996536"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1",
+   "lamports": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1000000",
+   "lamports": "404"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "1000000000000",
+   "lamports": "404299721"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "10000000000000",
+   "lamports": "3917481616"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "100000000000000",
+   "lamports": "29894127946"
+  },
+  {
+   "state": "graduated",
+   "fees": "launch",
+   "protocolBps": "95",
+   "creatorBps": "30",
+   "tokens": "500000000000000",
+   "lamports": "72809201222"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1",
+   "lamports": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1000000",
+   "lamports": "406"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "1000000000000",
+   "lamports": "405527974"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "10000000000000",
+   "lamports": "3929382826"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "100000000000000",
+   "lamports": "29984945550"
+  },
+  {
+   "state": "graduated",
+   "fees": "no creator fee",
+   "protocolBps": "95",
+   "creatorBps": "0",
+   "tokens": "500000000000000",
+   "lamports": "73030393733"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1",
+   "lamports": "0"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1000000",
+   "lamports": "405"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "1000000000000",
+   "lamports": "406142100"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "10000000000000",
+   "lamports": "3935333431"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "100000000000000",
+   "lamports": "30030354351"
+  },
+  {
+   "state": "graduated",
+   "fees": "lower tier",
+   "protocolBps": "75",
+   "creatorBps": "5",
+   "tokens": "500000000000000",
+   "lamports": "73140989987"
+  }
+ ]
+}
