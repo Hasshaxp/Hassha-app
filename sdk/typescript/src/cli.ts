@@ -119,6 +119,7 @@ export async function run(argv: string[], out: (s: string) => void = console.log
       return 0;
     }
     case "ticker": {
+      if (!a1) throw new HasshaError("Give a ticker, e.g. hassha ticker HASH", 0, "USAGE");
       const c = await api.tickerCheck(a1);
       if (json) return show(c);
       out(`$${c.symbol}: ${c.sameTicker} coin${c.sameTicker === 1 ? " already trades" : "s already trade"} under it${c.major ? ", and it copies a major's ticker" : ""}`);
