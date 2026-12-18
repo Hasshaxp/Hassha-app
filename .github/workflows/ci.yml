@@ -1,0 +1,55 @@
+name: sdks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  vectors:
+    # spec/curve-vectors.json must be exactly what the TypeScript reference writes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: cd sdk/typescript && npm ci && npm run build && node ../../spec/generate-vectors.mjs && git diff --exit-code ../../spec/curve-vectors.json
+  typescript:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: sdk/typescript } }
+    strategy:
+      fail-fast: false
+      matrix: { node: [18, 20, 22] }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: "${{ matrix.node }}" }
+      - run: npm ci && npm run build && npm test
+  python:
+    # Python 3.9 is built for Ubuntu 24.04 and older, so that one runs there
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { python: "3.9", os: ubuntu-24.04 }
+          - { python: "3.12", os: ubuntu-latest }
+          - { python: "3.14", os: ubuntu-latest }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "${{ matrix.python }}" }
+      - run: pip install pytest && cd sdk/python && python -m pytest -q
+  go:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: sdk/go } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with: { go-version: "1.22" }
+      - run: test -z "$(gofmt -l .)" && go vet ./... && go test ./...
+  rust:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: sdk/rust } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with: { components: "rustfmt, clippy" }
+      - run: cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
