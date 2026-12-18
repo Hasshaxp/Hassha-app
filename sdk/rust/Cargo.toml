@@ -1,6 +1,6 @@
 [package]
 name = "hassha"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "The Hassha API from Rust: the pump.fun board, coin checks, holders, the trade tape, market cap charts, launch quotes from pump.fun's curve math, and Hassha's MCP tools. Reads only."
 license = "MIT"

@@ -2,6 +2,16 @@
 
 All notable changes to this repository. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.2.0] - 2026-12-18
+
+### Changed
+- Every SDK and CLI talks to https://hassha.fun unless `baseUrl` (or `--url`, or `HASSHA_URL`) names another site. An
+  address that is not http(s) is still refused with `NO_BASE_URL`.
+
+### Added
+- `$HASH`'s contract, `7iabZ5hSTV5VCAVVnwg9iJv7pD4hGjd2kGHiXnFdpump`, in the README and the docs; `license()` answers it live.
+- `DEFAULT_BASE_URL` in TypeScript, Python, Go and Rust.
+
 ## [0.1.0] - 2026-12-18
 
 ### Added
@@ -18,4 +28,5 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - Docs for the API, the curve, the coin check, launching, MCP and Hassha Pro.
 - CI for every SDK on every push.
 
+[0.2.0]: https://github.com/Hasshaxp/Hassha-app/releases/tag/v0.2.0
 [0.1.0]: https://github.com/Hasshaxp/Hassha-app/releases/tag/v0.1.0

@@ -1,6 +1,6 @@
 {
   "name": "@hassha/sdk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The Hassha API from TypeScript: the pump.fun board, coin checks, holders and clusters, the trade tape, market cap charts, launch quotes from pump.fun's curve math, and Hassha's MCP tools.",
   "type": "module",
   "main": "dist/index.js",
