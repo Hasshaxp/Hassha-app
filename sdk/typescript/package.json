@@ -1,0 +1,49 @@
+{
+  "name": "@hassha/sdk",
+  "version": "0.1.0",
+  "description": "The Hassha API from TypeScript: the pump.fun board, coin checks, holders and clusters, the trade tape, market cap charts, launch quotes from pump.fun's curve math, and Hassha's MCP tools.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "hassha": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "node --test test/curve.test.mjs test/client.test.mjs test/format.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "keywords": [
+    "solana",
+    "pump.fun",
+    "bonding-curve",
+    "launchpad",
+    "trading",
+    "memecoin",
+    "mcp",
+    "cli"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hasshaxp/Hassha-app.git",
+    "directory": "sdk/typescript"
+  },
+  "homepage": "https://github.com/Hasshaxp/Hassha-app#readme"
+}
