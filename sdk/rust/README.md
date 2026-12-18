@@ -24,7 +24,7 @@ hassha = { git = "https://github.com/Hasshaxp/Hassha-app" }
 
 ## Point it at a site
 
-Every read goes to the Hassha site you name. Set it once for the library and the command:
+Every read goes to https://hassha.fun (`hassha::client::DEFAULT_BASE_URL`). To use another site, set it once for the library and the command:
 
 ```sh
 export HASSHA_URL=https://hassha.example
@@ -38,7 +38,7 @@ or name it each time: `Client::new(Some("https://hassha.example"))`, `hassha boa
 use hassha::{mc, pct, spark, Client};
 
 fn main() -> Result<(), hassha::Error> {
-    let api = Client::new(None)?; // the site in HASSHA_URL
+    let api = Client::new(None)?; // https://hassha.fun, or the site in HASSHA_URL
 
     // pump.fun coins furthest along their curve
     for coin in api.filling()?.coins.iter().take(5) {
@@ -152,7 +152,7 @@ hassha <command> [args] [--url <site>] [--json]
   tools                     the MCP tools Hassha offers agents
   call <tool> [json]        run one MCP tool
 
-The site comes from --url or the HASSHA_URL environment variable.
+The site is https://hassha.fun, or the one --url or the HASSHA_URL environment variable names.
 ```
 
 ```text

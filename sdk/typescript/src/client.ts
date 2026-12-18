@@ -4,7 +4,7 @@
 import type { Board, Chart, CoinList, CoinRead, Holders, Interval, Launched, License, Quote, Terms, TickerCheck, Tool, ToolResult, Trades, Window, WindowList } from "./types.js";
 
 export interface Options {
-  /** The Hassha site's address, e.g. "https://example.com". Falls back to the HASSHA_URL environment variable. */
+  /** The Hassha site's address. Falls back to the HASSHA_URL environment variable, then to https://hassha.fun. */
   baseUrl?: string;
   /** A fetch to use instead of the global one (tests, proxies). */
   fetch?: typeof fetch;
@@ -22,6 +22,9 @@ export class HasshaError extends Error {
   }
 }
 
+/** The Hassha site the SDK talks to unless told otherwise. */
+export const DEFAULT_BASE_URL = "https://hassha.fun";
+
 const MINT = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 
@@ -34,7 +37,7 @@ export class Hassha {
 
   constructor(options: Options = {}) {
     const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env;
-    const base = (options.baseUrl ?? env?.HASSHA_URL ?? "").trim();
+    const base = (options.baseUrl ?? (env?.HASSHA_URL || DEFAULT_BASE_URL)).trim();
     if (!/^https?:\/\//.test(base)) throw new HasshaError("Set baseUrl (or the HASSHA_URL environment variable) to the Hassha site's address.", 0, "NO_BASE_URL");
     this.baseUrl = base.replace(/\/+$/, "");
     this.fetcher = options.fetch ?? fetch;

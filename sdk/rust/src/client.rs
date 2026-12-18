@@ -74,15 +74,19 @@ pub struct Client {
     rpc_id: AtomicU64,
 }
 
+/// The Hassha site the SDK talks to unless told otherwise.
+pub const DEFAULT_BASE_URL: &str = "https://hassha.fun";
+
 impl Client {
-    /// A client for the site at `base_url`, e.g. `https://hassha.example`, or at the `HASSHA_URL` environment variable
-    /// when `base_url` is `None`. The address must start with http:// or https://, else the error is NO_BASE_URL.
+    /// A client for the site at `base_url`; with `None`, the `HASSHA_URL` environment variable, else
+    /// [`DEFAULT_BASE_URL`]. The address must start with http:// or https://, else the error is NO_BASE_URL.
     pub fn new(base_url: Option<&str>) -> Result<Client, Error> {
         let given = match base_url {
             Some(url) => url.to_string(),
             None => std::env::var_os("HASSHA_URL")
                 .map(|v| v.to_string_lossy().into_owned())
-                .unwrap_or_default(),
+                .filter(|v| !v.trim_matches(is_js_space).is_empty())
+                .unwrap_or_else(|| DEFAULT_BASE_URL.to_string()),
         };
         let base = given.trim_matches(is_js_space);
         if !(base.starts_with("http://") || base.starts_with("https://")) {

@@ -136,7 +136,7 @@ func TestHelpUsageAndTheSiteAddress(t *testing.T) {
 	if out, _, code := cli(t); out != help+"\n" || code != 0 {
 		t.Errorf("no command: got exit %d and %q", code, out)
 	}
-	if _, errs, code := cli(t, "terms"); code != 1 || errs != "hassha: Set BaseURL (or the HASSHA_URL environment variable) to the Hassha site's address.\n" {
+	if _, errs, code := cli(t, "terms", "--url", "hassha.example"); code != 1 || errs != "hassha: Set BaseURL (or the HASSHA_URL environment variable) to the Hassha site's address.\n" {
 		t.Errorf("no site: got exit %d and %q", code, errs)
 	}
 	srv, _ := fakeSite(t)

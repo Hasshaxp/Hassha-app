@@ -65,6 +65,10 @@ def urllib_transport(
         raise TimeoutError(str(e)) from e
 
 
+# The Hassha site the SDK talks to unless told otherwise.
+DEFAULT_BASE_URL = "https://hassha.fun"
+
+
 class Hassha:
     """One Hassha site's public API. Every method answers with the site's JSON as dicts and lists, in the shapes of
     the TypeScript SDK's types.ts."""
@@ -79,7 +83,7 @@ class Hassha:
         """`base_url` is the Hassha site's address and falls back to the HASSHA_URL environment variable. A request
         gives up after `timeout` seconds and is asked again `retries` times after a 429, a 5xx or a network failure.
         `transport` replaces urllib (tests, proxies)."""
-        base = _js.trim(base_url if base_url is not None else os.environ.get("HASSHA_URL", ""))
+        base = _js.trim(base_url if base_url is not None else (os.environ.get("HASSHA_URL") or DEFAULT_BASE_URL))
         if not re.match(r"https?://", base):
             raise HasshaError(
                 "Set base_url (or the HASSHA_URL environment variable) to the Hassha site's address.", 0, "NO_BASE_URL"

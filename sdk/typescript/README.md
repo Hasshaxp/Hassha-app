@@ -22,7 +22,7 @@ npm install ./Hassha-app/sdk/typescript   # from your own project
 ```ts
 import { Hassha, HasshaError, buyTokens, units, mc } from "@hassha/sdk";
 
-const hassha = new Hassha({ baseUrl: "https://<hassha-site>" }); // or set HASSHA_URL
+const hassha = new Hassha(); // https://hassha.fun, or { baseUrl } / HASSHA_URL for another site
 
 const { recent, graduated } = await hassha.board();
 const { coin, day } = await hassha.coin(recent[0].mint);
@@ -78,4 +78,4 @@ npx hassha board | filling | trending 24h | coin <mint> | holders <mint> | tape 
 npx hassha quote 1 | ticker HASH | terms | tools | call dev_buy '{"sol":1}'
 ```
 
-`--url <site>` picks the site (or `HASSHA_URL`), and `--json` prints the raw answer.
+The site is https://hassha.fun; `--url <site>` (or `HASSHA_URL`) picks another, and `--json` prints the raw answer.

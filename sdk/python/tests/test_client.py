@@ -12,9 +12,10 @@ MINT = "2chu7TJy2if1R234kBUdXgwA5YYN1ku56QYzQG2Qpump"
 SITE = "https://hassha.example"
 
 
-def test_a_site_address_is_required():
+def test_the_site_is_hassha_fun_unless_told_otherwise(fake):
+    assert Hassha(transport=fake()).base_url == "https://hassha.fun"
     with pytest.raises(HasshaError) as e:
-        Hassha()
+        Hassha(base_url="hassha.fun")
     assert (e.value.code, e.value.status) == ("NO_BASE_URL", 0)
     with pytest.raises(HasshaError) as e:
         Hassha(base_url="ftp://hassha.example")

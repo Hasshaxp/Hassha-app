@@ -15,11 +15,14 @@ fn client(site: &Site) -> Client {
 }
 
 #[test]
-fn a_site_address_is_required() {
+fn the_site_is_hassha_fun_unless_told_otherwise() {
     // the only test in this file that reads HASSHA_URL, so it can change it safely
     let saved = std::env::var_os("HASSHA_URL");
     std::env::remove_var("HASSHA_URL");
-    assert_eq!(Client::new(None).unwrap_err().code, "NO_BASE_URL");
+    assert_eq!(
+        Client::new(None).expect("default").base_url(),
+        "https://hassha.fun"
+    );
     std::env::set_var("HASSHA_URL", " https://hassha.example/ ");
     assert_eq!(
         Client::new(None).expect("from env").base_url(),

@@ -14,7 +14,7 @@ pip install "git+https://github.com/Hasshaxp/Hassha-app#subdirectory=sdk/python"
 
 ## Point it at the site
 
-The client needs the Hassha site's address. Pass `base_url`, or set it once in the environment:
+The client talks to https://hassha.fun. To point it at another site, pass `base_url` or set it once in the environment:
 
 ```sh
 export HASSHA_URL=https://hassha.example
@@ -25,7 +25,7 @@ export HASSHA_URL=https://hassha.example
 ```python
 from hassha import Hassha, HasshaError, mc, pct, short
 
-api = Hassha()  # or Hassha(base_url="https://hassha.example")
+api = Hassha()  # https://hassha.fun, or Hassha(base_url="https://hassha.example")
 
 for coin in api.board()["recent"][:5]:
     print(coin["symbol"], mc(coin["mcap"]), short(coin["mint"]))
@@ -112,7 +112,7 @@ hassha tools                 # the MCP tools Hassha offers agents
 hassha call <tool> '{"coin":"<mint>"}'
 ```
 
-The site comes from `--url https://hassha.example` or `HASSHA_URL`. `--json` prints the raw answer. `python -m hassha` runs the same command. The exit code is 0 when done, 1 when the site refused or the command failed, 2 for an unknown command.
+The site is https://hassha.fun, or the one `--url https://hassha.example` or `HASSHA_URL` names. `--json` prints the raw answer. `python -m hassha` runs the same command. The exit code is 0 when done, 1 when the site refused or the command failed, 2 for an unknown command.
 
 ```
 $ hassha quote 1

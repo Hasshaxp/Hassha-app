@@ -3,7 +3,7 @@
 //! holds a key.
 //!
 //! ```no_run
-//! let api = hassha::Client::new(None)?; // the site from HASSHA_URL
+//! let api = hassha::Client::new(None)?; // https://hassha.fun, or the site in HASSHA_URL
 //! let coin = api.coin("2chu7TJy2if1R234kBUdXgwA5YYN1ku56QYzQG2Qpump")?.coin;
 //! println!("${} {} curve {}", coin.symbol, hassha::mc(coin.mcap), hassha::pct(coin.curve_pct, false));
 //! # Ok::<(), hassha::Error>(())

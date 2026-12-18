@@ -109,9 +109,12 @@ func wantError(t *testing.T, err error, status int, code string) *Error {
 	return e
 }
 
-func TestASiteAddressIsRequired(t *testing.T) {
+func TestTheSiteIsHasshaFunUnlessToldOtherwise(t *testing.T) {
 	t.Setenv("HASSHA_URL", "")
-	for _, base := range []string{"", "   ", "hassha.example", "ftp://hassha.example", "HTTPS://hassha.example"} {
+	if c, err := New(Options{}); err != nil || c.BaseURL() != "https://hassha.fun" {
+		t.Fatalf("default: got %v, %v", c, err)
+	}
+	for _, base := range []string{"hassha.example", "ftp://hassha.example", "HTTPS://hassha.example"} {
 		_, err := New(Options{BaseURL: base})
 		wantError(t, err, 0, "NO_BASE_URL")
 	}

@@ -31,7 +31,7 @@ HELP = """hassha <command> [args] [--url <site>] [--json]
   tools                     the MCP tools Hassha offers agents
   call <tool> [json]        run one MCP tool
 
-The site comes from --url or the HASSHA_URL environment variable."""
+The site is https://hassha.fun, or the one --url or the HASSHA_URL environment variable names."""
 
 
 # Column widths count UTF-16 code units, as JavaScript does, so a name with an emoji lines up the way the TypeScript

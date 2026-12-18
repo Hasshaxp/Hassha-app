@@ -24,7 +24,7 @@ const HELP = `hassha <command> [args] [--url <site>] [--json]
   tools                     the MCP tools Hassha offers agents
   call <tool> [json]        run one MCP tool
 
-The site comes from --url or the HASSHA_URL environment variable.`;
+The site is https://hassha.fun, or the one --url or the HASSHA_URL environment variable names.`;
 
 const pad = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…" : s.padEnd(n));
 const lpad = (s: string, n: number) => s.padStart(n);

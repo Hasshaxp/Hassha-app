@@ -17,11 +17,15 @@ function fake(answers) {
   return { fetch, calls };
 }
 
-test("a site address is required", () => {
+test("the site is hassha.fun unless told otherwise", () => {
   const saved = process.env.HASSHA_URL;
   delete process.env.HASSHA_URL;
   try {
-    assert.throws(() => new Hassha(), (e) => e instanceof HasshaError && e.code === "NO_BASE_URL");
+    assert.equal(new Hassha().baseUrl, "https://hassha.fun");
+    process.env.HASSHA_URL = "https://hassha.example/";
+    assert.equal(new Hassha().baseUrl, "https://hassha.example");
+    assert.throws(() => new Hassha({ baseUrl: "hassha.fun" }), (e) => e instanceof HasshaError && e.code === "NO_BASE_URL");
+    delete process.env.HASSHA_URL;
   } finally {
     if (saved !== undefined) process.env.HASSHA_URL = saved;
   }

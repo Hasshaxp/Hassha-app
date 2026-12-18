@@ -43,7 +43,7 @@ pub const HELP: &str = "hassha <command> [args] [--url <site>] [--json]
   tools                     the MCP tools Hassha offers agents
   call <tool> [json]        run one MCP tool
 
-The site comes from --url or the HASSHA_URL environment variable.";
+The site is https://hassha.fun, or the one --url or the HASSHA_URL environment variable names.";
 
 /// Runs one command line (the arguments after the program name) and writes its answer to `out`.
 ///

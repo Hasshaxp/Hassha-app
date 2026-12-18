@@ -25,14 +25,14 @@ import hassha "github.com/Hasshaxp/Hassha-app/sdk/go"
 
 ## The site address
 
-Every call goes to one Hassha site. Set its address once:
+Every call goes to https://hassha.fun (`hassha.DefaultBaseURL`). To point it at another site, set its address once:
 
 ```sh
 export HASSHA_URL=https://hassha.example
 ```
 
 Or pass it in code with `hassha.Options{BaseURL: "https://hassha.example"}`. `BaseURL` wins over `HASSHA_URL`.
-Without an `http://` or `https://` address, `New` returns an error with the code `NO_BASE_URL`.
+An address that is not `http://` or `https://` makes `New` return an error with the code `NO_BASE_URL`.
 
 ## Quickstart
 
@@ -50,7 +50,7 @@ import (
 )
 
 func main() {
-	api, err := hassha.New(hassha.Options{}) // the site from HASSHA_URL
+	api, err := hassha.New(hassha.Options{}) // https://hassha.fun, or the site in HASSHA_URL
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -174,7 +174,7 @@ $ hassha coin 2chu7TJy2if1R234kBUdXgwA5YYN1ku56QYzQG2Qpump --json | jq .coin.mca
 $ hassha call board '{"view":"new"}' --url https://hassha.example
 ```
 
-The site comes from `--url` or `HASSHA_URL`. `--json` prints the answer as the site wrote it. A failure goes to stderr
+The site is https://hassha.fun, or the one `--url` or `HASSHA_URL` names. `--json` prints the answer as the site wrote it. A failure goes to stderr
 as `hassha: <message>` with exit code 1. An unknown command prints the help and exits with 2.
 
 ## Tests

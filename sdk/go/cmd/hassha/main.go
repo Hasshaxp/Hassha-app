@@ -43,7 +43,7 @@ const help = `hassha <command> [args] [--url <site>] [--json]
   tools                     the MCP tools Hassha offers agents
   call <tool> [json]        run one MCP tool
 
-The site comes from --url or the HASSHA_URL environment variable.`
+The site is https://hassha.fun, or the one --url or the HASSHA_URL environment variable names.`
 
 // stderr takes the failures; a variable so tests can read them.
 var stderr io.Writer = os.Stderr

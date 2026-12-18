@@ -68,14 +68,19 @@ type Client struct {
 	sleep   func(context.Context, time.Duration) error // swapped in tests to skip the waits
 }
 
-// New makes a Client for the site in opts.BaseURL or HASSHA_URL. Without an http(s) address it returns an *Error
-// with Code NO_BASE_URL.
+// DefaultBaseURL is the Hassha site the SDK talks to unless told otherwise.
+const DefaultBaseURL = "https://hassha.fun"
+
+// New makes a Client for the site in opts.BaseURL, else HASSHA_URL, else DefaultBaseURL. An address that is not
+// http(s) gives an *Error with Code NO_BASE_URL.
 func New(opts Options) (*Client, error) {
-	base := opts.BaseURL
+	base := js.Trim(opts.BaseURL)
 	if base == "" {
-		base = os.Getenv("HASSHA_URL")
+		base = js.Trim(os.Getenv("HASSHA_URL"))
 	}
-	base = js.Trim(base)
+	if base == "" {
+		base = DefaultBaseURL
+	}
 	if !strings.HasPrefix(base, "http://") && !strings.HasPrefix(base, "https://") {
 		return nil, &Error{Message: "Set BaseURL (or the HASSHA_URL environment variable) to the Hassha site's address.", Code: "NO_BASE_URL"}
 	}
