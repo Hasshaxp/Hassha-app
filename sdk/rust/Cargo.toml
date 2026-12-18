@@ -1,0 +1,19 @@
+[package]
+name = "hassha"
+version = "0.1.0"
+edition = "2021"
+description = "The Hassha API from Rust: the pump.fun board, coin checks, holders, the trade tape, market cap charts, launch quotes from pump.fun's curve math, and Hassha's MCP tools. Reads only."
+license = "MIT"
+repository = "https://github.com/Hasshaxp/Hassha-app"
+homepage = "https://github.com/Hasshaxp/Hassha-app#readme"
+keywords = ["solana", "pumpfun", "bonding-curve", "mcp", "cli"]
+categories = ["api-bindings", "command-line-utilities", "cryptography::cryptocurrencies"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+ureq = { version = "2", features = ["json"] }
+
+[[bin]]
+name = "hassha"
+path = "src/main.rs"
