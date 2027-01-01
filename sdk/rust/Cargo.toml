@@ -12,7 +12,7 @@ categories = ["api-bindings", "command-line-utilities", "cryptography::cryptocur
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }
-ureq = { version = "2", features = ["json"] }
+ureq = { version = "3", features = ["json"] }
 
 [[bin]]
 name = "hassha"
